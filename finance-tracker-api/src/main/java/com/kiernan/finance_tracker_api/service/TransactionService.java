@@ -171,7 +171,7 @@ public class TransactionService {
         
         Map<String, Long> existingTransactionsMap = transactionRepository.findAllByDescriptionInAndDateBetween(newDescriptions, minDate, maxDate).stream()
             .collect(Collectors.groupingBy(
-                t -> t.getDate() + "|" + t.getDescription(),
+                t -> t.getDate() + "|" + t.getDescription() + "|" + t.getAmount(),
                 Collectors.counting()
             ));
 
@@ -192,7 +192,8 @@ public class TransactionService {
             TransactionEntity newTransaction = iterator.next();
 
             String newKey = newTransaction.getDate() + "|" 
-                    + newTransaction.getDescription();
+                    + newTransaction.getDescription() + "|"
+                    + newTransaction.getAmount();
 
             if (existingTransactionsMap.containsKey(newKey)) {
                 existingTransactionsMap.put(newKey, existingTransactionsMap.get(newKey) - 1);

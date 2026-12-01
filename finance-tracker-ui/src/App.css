@@ -423,6 +423,12 @@ header nav a:hover {
   overflow: hidden;
 }
 
+.transaction-description-wrapper {
+    position: relative;
+    min-width: 175px;
+    width: 100%;
+}
+
 .notes-cell-content {
   cursor: pointer;
 }

@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -23,20 +25,23 @@ public class CommbankTransactionParser implements TransactionParser {
         try (Reader reader = new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8);
             CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
 
-                for (CSVRecord record : parser) {
-                    String[] notes = record.get(2).split("   ", 2);
+                boolean isHeader = true;
 
-                    if (notes.length == 2 ) {
-                        notes[1] = notes[1].trim().replaceAll(" {2,}",", ");
-                        records.add(
-                            new TransactionRequestDto(record.get(0), record.get(1), notes[0].trim(), notes[1].trim())
-                        );
+                for (CSVRecord record : parser) {
+
+                    if (isHeader) {
+                        isHeader = false;
+                        continue;
                     }
-                    else {
-                        records.add(
-                            new TransactionRequestDto(record.get(0), record.get(1), notes[0].trim(), null)
-                        );
-                    }
+                    String[] tokens = record.get(1).split("(?=##)", 2);
+
+                    records.add(new TransactionRequestDto(
+                            LocalDate.parse(
+                                    record.get(0).substring(0, 10),
+                                    DateTimeFormatter.ofPattern("dd/MM/uuuu")),
+                            record.get(2),
+                            tokens[0].trim(),
+                            tokens.length > 1 ? tokens[1].trim() : ""));
                 }
 
                 return records;

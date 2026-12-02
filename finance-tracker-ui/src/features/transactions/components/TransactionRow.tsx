@@ -48,18 +48,25 @@ export default function TransactionRow({
             </td>
             <td>{formatTransactionDate(transaction.date)}</td>
             <td>
-                <div className="transaction-description-cell">
-                    {getDescription(transaction)}
-                </div>
+                <td>
+                    <div className="transaction-description-wrapper">
+                        {/* <div className="transaction-description-cell">
+                            {getDescription(transaction)}
+                        </div> */}
+                        <div className="transaction-tooltip">
+                            {getDescription(transaction)}
+                        </div>
+                    </div>
+                </td>
             </td>
-            <td>{formatAuditorAmountWithSigns(transaction.amount)}</td>
             <td onClick={(e) => e.stopPropagation()}>
                 <TransactionCategoryCell
                     categoryList={categoryList}
                     currentCategoryId={transaction.category?.id}
                     onChange={(categoryId) => updateTransactionCategory(transaction, categoryId)}
-                />
+                    />
             </td>
+            <td>{formatAuditorAmountWithSigns(transaction.amount)}</td>
             <td onClick={(e) => e.stopPropagation()}>
                 <input
                     type="checkbox"
